@@ -30,17 +30,17 @@ class Counter(models.Model):
     def mark_done(self):
         today = date.today()
         yesterday = today - timedelta(days=1)
+        Completion.objects.get_or_create(counter=self, day=today)
         if self.last_date == today:
             return
         if self.last_date == yesterday:
-            self.current_streak = self.current_streak + 1
+            self.current_streak += 1
         else:
             self.current_streak = 1
         if self.current_streak > self.best_streak:
             self.best_streak = self.current_streak
         self.last_date = today
         self.save()
-
 
 class Quote(models.Model):
     text = models.TextField(max_length=500)
@@ -63,3 +63,11 @@ class FriendRequest(models.Model):
 
     def __str__(self):
         return f"{self.sender.username} --> {self.receiver.username}"
+
+class Completion(models.Model):
+    day = models.DateField()
+    counter = models.ForeignKey(Counter, on_delete=models.CASCADE, related_name='completions')
+    class Meta:
+        unique_together = ('counter', 'day')    
+    def __str__(self):
+        return f"{self.counter.title} - {self.day}" 

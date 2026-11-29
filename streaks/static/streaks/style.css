@@ -1,3 +1,4 @@
+/* ---------- Ranglar bir joyda ---------- */
 :root {
   --bg: #f4f5f9;
   --card: #ffffff;
@@ -10,7 +11,6 @@
   --ok: #16a34a;
   --radius: 14px;
 }
-
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #12141a;
@@ -20,9 +20,7 @@
     --border: #2a2e3a;
   }
 }
-
 * { box-sizing: border-box; }
-
 body {
   margin: 0;
   background: var(--bg);
@@ -30,7 +28,6 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
 }
-
 a { color: var(--primary); }
 button { font: inherit; cursor: pointer; }
 h1, h2 { margin: 0; }
@@ -47,7 +44,6 @@ h1, h2 { margin: 0; }
 .nav > a { padding: 8px 14px; border-radius: 999px; color: var(--text); text-decoration: none; }
 .nav > a:hover { background: var(--bg); }
 .logout-form { margin: 0; }
-
 .container { max-width: 1000px; margin: 0 auto; padding: 24px 20px 60px; }
 .page-title { text-align: center; margin: 10px 0 28px; }
 .greeting { margin: 0 0 4px; color: var(--muted); font-size: 1.05rem; }
@@ -65,15 +61,14 @@ h1, h2 { margin: 0; }
 .btn-ghost:hover { background: var(--bg); }
 .btn-danger { background: transparent; color: var(--danger); border-color: var(--danger); }
 .btn-danger:hover { background: var(--danger); color: #fff; }
+.btn-block { display: block; width: 100%; padding: 11px 16px; }
 
-/* Klassi yo'q tugmalar (login/signup sahifalari) ham chiroyli bo'lsin */
 button:not(.btn) {
   background: var(--primary); color: #fff;
   border: 1px solid transparent; border-radius: 999px;
   padding: 8px 16px; font-size: 0.9rem;
 }
 button:not(.btn):hover { background: var(--primary-hover); }
-
 button:focus-visible, .btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 
 /* ---------- Formalar ---------- */
@@ -82,7 +77,6 @@ input[type="text"], input[type="email"], input[type="password"] {
   background: var(--card); color: var(--text); font: inherit; width: 100%;
 }
 input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
-
 .add-form { display: flex; gap: 10px; }
 .add-form input { flex: 1; width: auto; }
 
@@ -90,10 +84,13 @@ input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
 .form-card form p { display: flex; flex-direction: column; gap: 6px; margin: 0 0 16px; }
 .form-card label { font-weight: 600; }
 .helptext { color: var(--muted); font-size: 0.85rem; }
-.errorlist { list-style: none; margin: 0 0 12px; padding: 10px 14px;
-  border: 1px solid var(--danger); border-radius: 10px; color: var(--danger); }
+.errorlist {
+  list-style: none; margin: 0 0 12px; padding: 10px 14px;
+  border: 1px solid var(--danger); border-radius: 10px; color: var(--danger);
+}
 .form-card { max-width: 520px; margin: 0 auto; }
 .actions-row { display: flex; gap: 10px; align-items: center; }
+.auth-links { text-align: center; margin: 16px 0 0; color: var(--muted); font-size: 0.9rem; }
 
 /* ---------- Home: statistika ---------- */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
@@ -103,6 +100,29 @@ input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
 }
 .stat-value { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
 .stat-label { font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- Faollik katakchalari (GitHub uslubi) ---------- */
+.heatmap-card { margin-bottom: 24px; }
+.heatmap-scroll { overflow-x: auto; padding-bottom: 6px; }
+.heatmap {
+  display: grid;
+  grid-auto-flow: column;               
+  grid-template-rows: repeat(7, 14px);  
+  grid-auto-columns: 14px;
+  gap: 3px;
+  width: max-content;                 
+  margin: 0 auto;
+}
+.cell { width: 14px; height: 14px; border-radius: 3px; background: var(--border); }
+.cell.level-1 { background: #9be9a8; }
+.cell.level-2 { background: #40c463; }
+.cell.level-3 { background: #30a14e; }
+.cell.level-4 { background: #216e39; }
+.cell.level-future { visibility: hidden; }
+.heatmap-legend {
+  display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+  margin-top: 10px; color: var(--muted); font-size: 0.8rem;
+}
 
 /* ---------- Home: ikki ustun ---------- */
 .layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
@@ -121,7 +141,6 @@ input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
 .streak-title { font-weight: 600; font-size: 1.05rem; }
 .streak-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .streak-actions form { margin: 0; }
-
 .done-badge {
   display: inline-block; padding: 8px 16px; border-radius: 999px;
   font-size: 0.9rem; font-weight: 600; color: var(--ok);
@@ -163,9 +182,36 @@ input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
 .row a.row-name:hover { color: var(--primary); }
 .row-actions { display: flex; gap: 8px; }
 .row-actions form { margin: 0; }
-
+.row-user { display: flex; align-items: center; gap: 12px; }
 .actions-center { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .actions-center form { margin: 0; }
+
+/* ---------- Avatar ---------- */
+.avatar-card { text-align: center; }
+.avatar {
+  width: 120px; height: 120px; border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+  margin: 0 auto 16px; display: block;
+}
+.avatar-empty {
+  display: flex; align-items: center; justify-content: center;
+  background: var(--primary); color: #fff; font-size: 3rem; font-weight: 700;
+}
+.avatar-sm {
+  width: 36px; height: 36px; border-radius: 50%;
+  object-fit: cover; flex-shrink: 0;
+  border: 2px solid var(--primary);
+}
+.avatar-sm.avatar-empty { font-size: 1rem; margin: 0; }
+.avatar-form { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.avatar-form input[type="file"] { color: var(--muted); max-width: 100%; }
+input[type="file"]::file-selector-button {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border); border-radius: 999px;
+  padding: 8px 16px; margin-right: 12px; cursor: pointer; font: inherit;
+}
+input[type="file"]::file-selector-button:hover { background: var(--bg); }
 
 /* ---------- Telefon ---------- */
 @media (max-width: 760px) {
@@ -176,36 +222,3 @@ input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
   .stat-label { font-size: 0.7rem; }
   .add-form { flex-direction: column; }
 }
-
-.btn-block { display: block; width: 100%; padding: 11px 16px; }
-.auth-links { text-align: center; margin: 16px 0 0; color: var(--muted); font-size: 0.9rem; }
-/* ---------- Avatar ---------- */
-.avatar-card { text-align: center; }
-
-.avatar {
-  width: 120px; height: 120px; border-radius: 50%;
-  object-fit: cover;                       /* rasm cho'zilmasdan doira ichiga sig'adi */
-  border: 3px solid var(--primary);
-  margin: 0 auto 16px; display: block;
-}
-.avatar-empty {
-  display: flex; align-items: center; justify-content: center;
-  background: var(--primary); color: #fff; font-size: 3rem; font-weight: 700;
-}
-
-.avatar-form { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.avatar-form input[type="file"] { color: var(--muted); max-width: 100%; }
-input[type="file"]::file-selector-button {
-  background: transparent; color: var(--text);
-  border: 1px solid var(--border); border-radius: 999px;
-  padding: 8px 16px; margin-right: 12px; cursor: pointer; font: inherit;
-}
-input[type="file"]::file-selector-button:hover { background: var(--bg); }
-
-.avatar-sm {
-  width: 36px; height: 36px; border-radius: 50%;
-  object-fit: cover; flex-shrink: 0;
-  border: 2px solid var(--primary);
-}
-.avatar-sm.avatar-empty { font-size: 1rem; }
-.row-user { display: flex; align-items: center; gap: 12px; }
