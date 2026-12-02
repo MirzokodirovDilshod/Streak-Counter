@@ -22,6 +22,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',  
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -49,9 +50,15 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-DATABASES = {
-    'default': env.db('DATABASE_URL', default='sqlite:///db.sqlite3')
-}
+if env('DATABASE_URL', default=''):
+    DATABASES = {'default': env.db('DATABASE_URL')}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 AUTH_PASSWORD_VALIDATORS = [
@@ -80,6 +87,8 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 LOGIN_URL = 'login'
 
 LOGIN_REDIRECT_URL = 'home'
@@ -89,3 +98,9 @@ LOGOUT_REDIRECT_URL = 'login'
 MEDIA_URL = '/media/'            
 
 MEDIA_ROOT = BASE_DIR / 'media'    
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Streak Counter API',
+    'DESCRIPTION': 'Streak Counter MVP',
+    'VERSION': '1.0.0',
+}   
